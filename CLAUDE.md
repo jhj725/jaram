@@ -2,34 +2,36 @@
 
 ## 현재 상태
 
-- **상태**: Phase 4 핵심 완료, Phase 5~6 대기
-- **마지막 커밋**: `c1c00f7` Add: 서비스 입력/결과 페이지
+- **상태**: MVP 코드 완성, 배포 준비 단계
+- **마지막 커밋**: `5f9e522` Add: Supabase 마이그레이션 + 카카오 공유
 - **미커밋 변경**: 없음
 - **토스 테스트키**: `.env.local`에 설정 완료
+- **빌드 상태**: 통과 (8개 라우트 정상)
 
 ### 완료 내역
 - Phase 1: 프로젝트 초기화, 의존성, 인프라 코드, 타입/상수, CLAUDE.md
-- Phase 2: 성격 유형 엔진 (classifier.ts, template.ts, interpreter.ts)
-- Phase 3: API 4개 (calculate, interpret, result, payment/confirm) + 24시간 캐싱 + Claude 프롬프트
-- Phase 4: 프론트엔드 (랜딩, 입력폼2종, 결과페이지, 결제연동, UI 컴포넌트)
+- Phase 2: 성격 유형 엔진 (classifier 8유형, template, interpreter)
+- Phase 3: API 4개 (calculate, interpret, result, payment/confirm) + 24시간 캐싱
+- Phase 4: 프론트엔드 (랜딩, 입력폼2종, 결과페이지, 결제연동, 카카오 공유)
+- Phase 5: Supabase 마이그레이션 SQL 작성 완료
 
-### 다음 작업
+### 배포 전 필요한 작업 (솔트님 액션)
 
-#### Phase 4 잔여 (선택)
-- [ ] 카카오톡 공유 기능
-- [ ] 로딩 페이지 애니메이션 개선
+1. **Supabase 프로젝트 생성** → SQL Editor에서 `supabase/migration.sql` 실행
+2. **`.env.local` 환경변수 채우기**:
+   - `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (Supabase 대시보드에서)
+   - `ANTHROPIC_API_KEY` (럭키사주와 동일 키 사용 가능)
+   - `NEXT_PUBLIC_KAKAO_JS_KEY` (럭키사주와 동일 키 사용 가능)
+3. **`npm run dev`로 로컬 테스트** → 전체 플로우 확인
+4. **Vercel 배포** (GitHub 레포 연결 후 환경변수 설정)
+5. **토스 라이브키 전환** (배포 후)
 
-#### Phase 5: 디자인 & 브랜딩
+### 선택 작업 (디자인/마케팅)
 - [ ] 8가지 유형 캐릭터 일러스트 (AI 생성 또는 외주)
 - [ ] OG 이미지 (서비스별 공유 카드)
 - [ ] 파비콘, 로고
-
-#### Phase 6: QA & 배포
-- [ ] Supabase 프로젝트 생성 + 테이블 마이그레이션
-- [ ] 환경변수 설정 (Supabase, Anthropic, 토스 라이브키)
-- [ ] Playwright 전체 플로우 테스트
-- [ ] Vercel 배포 + 커스텀 도메인
 - [ ] GA4 + GTM 설정
+- [ ] 이용약관, 개인정보처리방침 페이지
 
 ## 프로젝트 개요
 
