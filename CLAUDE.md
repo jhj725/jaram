@@ -2,31 +2,24 @@
 
 ## 현재 상태
 
-- **상태**: Phase 1 완료, Phase 2 대기
-- **마지막 커밋**: `6696462` Add: 프로젝트 인프라 구성
+- **상태**: Phase 3 완료, Phase 4 진행 중
+- **마지막 커밋**: `584d590` Add: API 4개 구현
 - **미커밋 변경**: 없음
 
 ### 완료 내역
-- Phase 1: 프로젝트 초기화, 디렉토리 구조, 의존성, 인프라 코드 복사, 타입/상수 정의, CLAUDE.md, 빌드 검증 통과
+- Phase 1: 프로젝트 초기화, 의존성, 인프라 코드, 타입/상수, CLAUDE.md
+- Phase 2: 성격 유형 엔진 (classifier.ts, template.ts, interpreter.ts)
+- Phase 3: API 4개 (calculate, interpret, result, payment/confirm) + 24시간 캐싱 + Claude 프롬프트
 
-### 다음 세션 작업 (Phase 2~6)
+### 다음 작업 (Phase 4~6)
 
-#### Phase 2: 성격 유형 엔진 (2~3일)
-- [ ] `lib/personality/classifier.ts` — 룰 기반 유형 분류 (질문 답변 → 특성 점수 → 8유형 중 선택)
-- [ ] `lib/personality/template.ts` — 무료 요약 템플릿 (유형별 캐치프레이즈, 키워드, 설명)
-
-#### Phase 3: API 구현 (2~3일)
-- [ ] `/api/analyze/calculate` — 1단계 무료 (유형 분류 + 템플릿)
-- [ ] `/api/analyze/interpret` — 2단계 유료 (Claude Haiku 리포트)
-- [ ] `/api/analyze/result/[id]` — 결과 조회
-- [ ] `/api/payment/confirm` — 결제 확인 (럭키사주 복사, 가격 1900원)
-- [ ] Claude 프롬프트 설계 (성격/부모궁합/형제궁합/시기별)
-
-#### Phase 4: 프론트엔드 (3~4일)
+#### Phase 4: 프론트엔드 (진행 중)
 - [ ] 랜딩 페이지 (서비스 4종 카드)
-- [ ] 입력 폼 (아이 정보 + 성격 질문 / 궁합 입력)
-- [ ] 결과 페이지 (유형 카드 + 레이더 차트 + 아코디언 블러)
-- [ ] 결제 연동 + 카카오톡 공유
+- [ ] 입력 폼 — ChildInfoForm (아이 정보 + 성격 질문 5개)
+- [ ] 입력 폼 — CompatibilityForm (부모+아이 / 아이+아이)
+- [ ] 로딩 페이지
+- [ ] 결과 페이지 (유형 카드 + 레이더 차트 + 아코디언 블러 + 결제)
+- [ ] 카카오톡 공유
 
 #### Phase 5: 디자인 (2일)
 #### Phase 6: QA & 배포 (2일)
