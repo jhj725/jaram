@@ -94,7 +94,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 5. payments PENDING 선삽입 (이중 과금 방지)
-    const { error: lockError } = await supabaseAdmin.from('payments').insert({
+    const { error: lockError } = await supabaseAdmin.from('jaram_payments').insert({
       result_id: resultId,
       order_id: orderId,
       payment_key: paymentKey,
@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
       const errCode = (lockError as { code?: string }).code;
       if (errCode === '23505') {
         const { data: existingPayment } = await supabaseAdmin
-          .from('payments')
+          .from('jaram_payments')
           .select('status')
           .eq('order_id', orderId)
           .single();
@@ -138,7 +138,7 @@ export async function POST(request: NextRequest) {
     if (!secretKey) {
       console.error('[payment/confirm] TOSS_SECRET_KEY 환경 변수 없음');
       try {
-        await supabaseAdmin.from('payments').update({ status: 'FAILED' }).eq('order_id', orderId).eq('status', 'PENDING');
+        await supabaseAdmin.from('jaram_payments').update({ status: 'FAILED' }).eq('order_id', orderId).eq('status', 'PENDING');
       } catch (cleanupErr) {
         console.error('[payment/confirm] PENDING 정리 실패:', cleanupErr);
       }
@@ -164,7 +164,7 @@ export async function POST(request: NextRequest) {
     if (!tossRes.ok) {
       const tossError = await tossRes.json().catch(() => ({}));
       console.error('[payment/confirm] Toss 결제 검증 실패:', tossError);
-      await supabaseAdmin.from('payments')
+      await supabaseAdmin.from('jaram_payments')
         .update({ status: 'FAILED', toss_response: tossError })
         .eq('order_id', orderId)
         .eq('status', 'PENDING');
@@ -177,7 +177,7 @@ export async function POST(request: NextRequest) {
     const tossData = await tossRes.json();
 
     // 7. payments CONFIRMED 업데이트
-    const { error: paymentUpdateError } = await supabaseAdmin.from('payments')
+    const { error: paymentUpdateError } = await supabaseAdmin.from('jaram_payments')
       .update({
         status: 'CONFIRMED',
         toss_response: pickTossFields(tossData),
