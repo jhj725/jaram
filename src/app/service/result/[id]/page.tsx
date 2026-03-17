@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import { PERSONALITY_TYPES, PRICE } from '@/constants/personality';
 import { SECTION_CATCHPHRASES } from '@/lib/personality/template';
+import KakaoShare from '@/components/KakaoShare';
 import type { AnalysisResult, InterpretSection, PersonalityType } from '@/types/personality';
 
 export default function ResultPage() {
@@ -222,6 +223,17 @@ export default function ResultPage() {
               })}
             </div>
           </Card>
+        )}
+
+        {/* 공유 버튼 (결제 완료 후) */}
+        {isPaid && templateSummary && (
+          <div className="mb-6">
+            <KakaoShare
+              title={`우리 아이는 ${templateSummary.typeName}!`}
+              description={templateSummary.catchphrase}
+              url={typeof window !== 'undefined' ? window.location.href : ''}
+            />
+          </div>
         )}
 
         {/* 에러 */}
