@@ -1,65 +1,147 @@
-import Image from "next/image";
+import Link from "next/link";
+import Card from "@/components/ui/Card";
+import Badge from "@/components/ui/Badge";
+import Header from "@/components/layout/Header";
+import { SERVICE_META } from "@/constants/personality";
+import type { ServiceType } from "@/types/personality";
+
+const serviceOrder: ServiceType[] = [
+  "personality",
+  "parent_match",
+  "sibling_match",
+  "phase",
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <>
+      <Header />
+
+      <div className="flex flex-col items-center px-4 pb-12">
+        {/* Hero Section */}
+        <section className="text-center max-w-sm mx-auto pt-10 pb-10">
+          <div className="relative mb-6">
+            <div className="text-6xl animate-float">
+              🌱
+            </div>
+            <p className="text-xs text-jaram-subtle mt-2 tracking-widest">AI 아이 성격 분석</p>
+          </div>
+
+          <h1 className="text-2xl font-bold mb-2 text-jaram-text">
+            자람
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="text-sm text-jaram-muted mb-1 leading-relaxed">
+            우리 아이는 어떤 유형일까?
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <p className="text-sm text-jaram-muted mb-6 leading-relaxed">
+            생년월일과 간단한 질문으로 알아보세요
+          </p>
+
+          <div className="flex justify-center gap-3 mb-8">
+            <Badge variant="pink">🌟 8가지 성격 유형</Badge>
+            <Badge variant="accent">💕 궁합 분석</Badge>
+          </div>
+
+          <div className="flex justify-center gap-6 text-xs text-jaram-muted">
+            <div className="text-center">
+              <div className="text-lg font-bold text-jaram-text mb-0.5">8가지</div>
+              <div>성격 유형</div>
+            </div>
+            <div className="w-px bg-jaram-border" />
+            <div className="text-center">
+              <div className="text-lg font-bold text-jaram-text mb-0.5">4종</div>
+              <div>분석 서비스</div>
+            </div>
+            <div className="w-px bg-jaram-border" />
+            <div className="text-center">
+              <div className="text-lg font-bold text-jaram-text mb-0.5">1분</div>
+              <div>소요시간</div>
+            </div>
+          </div>
+        </section>
+
+        {/* Service Cards */}
+        <section className="w-full max-w-sm mx-auto">
+          <h2 className="text-xs font-medium text-jaram-subtle text-center mb-4 tracking-wider">
+            우리 아이 성격이 궁금하다면
+          </h2>
+
+          <div className="flex flex-col gap-3">
+            {serviceOrder.map((key) => {
+              const meta = SERVICE_META[key];
+              return (
+                <Link key={key} href={`/service/${key}`}>
+                  <Card hover className="p-4 flex items-center gap-4">
+                    <div className="text-3xl flex-shrink-0 w-12 h-12 flex items-center justify-center bg-jaram-highlight rounded-xl">
+                      {meta.emoji}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-0.5">
+                        <h3 className="text-base font-semibold text-jaram-text">
+                          {meta.title}
+                        </h3>
+                      </div>
+                      <p className="text-xs text-jaram-muted leading-relaxed">
+                        {meta.description}
+                      </p>
+                    </div>
+                    <div className="flex-shrink-0 text-right">
+                      <div className="text-[10px] text-jaram-subtle">
+                        시작하기 →
+                      </div>
+                    </div>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 후기 섹션 */}
+        <section className="w-full max-w-sm mx-auto mt-10">
+          <h2 className="text-xs font-medium text-jaram-subtle text-center mb-4 tracking-wider">
+            이용자 후기
+          </h2>
+          <div className="flex flex-col gap-3">
+            {[
+              {
+                text: "우리 아이가 탐험가형이래요! 읽어보니 정말 딱 맞아서 놀랐어요",
+                name: "김**",
+                service: "아이 성격 유형",
+              },
+              {
+                text: "아빠랑 아이 궁합 보고 남편이랑 같이 웃었어요. 대화법 팁이 유용해요",
+                name: "이**",
+                service: "부모-자녀 궁합",
+              },
+              {
+                text: "첫째 둘째 궁합 보니까 왜 맨날 싸우는지 이해가 돼요 ㅋㅋ",
+                name: "박**",
+                service: "형제자매 궁합",
+              },
+            ].map((review, i) => (
+              <Card key={i} className="p-4">
+                <p className="text-sm text-jaram-text mb-2 leading-relaxed">
+                  &ldquo;{review.text}&rdquo;
+                </p>
+                <div className="flex items-center justify-between text-xs text-jaram-subtle">
+                  <span>{review.name}</span>
+                  <Badge variant="muted">{review.service}</Badge>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="mt-12 text-center text-[10px] text-jaram-subtle leading-relaxed px-4">
+          <p>
+            본 서비스는 AI 기반 성격 유형 분석이며, 의료적 진단이나 발달 평가를 대체하지 않습니다.
+          </p>
+          <p className="mt-2">© 2026 자람</p>
+        </footer>
+      </div>
+    </>
   );
 }

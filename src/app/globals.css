@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --jaram-bg: #FFF8F0;
+  --jaram-card: #FFFFFF;
+  --jaram-text: #2D2D2D;
+  --jaram-muted: #7A7A7A;
+  --jaram-subtle: #B0B0B0;
+  --jaram-border: #F0E8E0;
+  --jaram-primary: #FF8FA3;
+  --jaram-primary-dark: #E5778C;
+  --jaram-accent: #FFD6E0;
+  --jaram-highlight: #FFF0F3;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--jaram-bg);
+  color: var(--jaram-text);
+}
+
+@utility bg-jaram-bg { background-color: var(--jaram-bg); }
+@utility bg-jaram-card { background-color: var(--jaram-card); }
+@utility bg-jaram-primary { background-color: var(--jaram-primary); }
+@utility bg-jaram-accent { background-color: var(--jaram-accent); }
+@utility bg-jaram-highlight { background-color: var(--jaram-highlight); }
+@utility text-jaram-text { color: var(--jaram-text); }
+@utility text-jaram-muted { color: var(--jaram-muted); }
+@utility text-jaram-subtle { color: var(--jaram-subtle); }
+@utility text-jaram-primary { color: var(--jaram-primary); }
+@utility border-jaram-border { border-color: var(--jaram-border); }
+
+@utility animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
 }
