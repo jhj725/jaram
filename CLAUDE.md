@@ -2,27 +2,34 @@
 
 ## 현재 상태
 
-- **상태**: Phase 3 완료, Phase 4 진행 중
-- **마지막 커밋**: `584d590` Add: API 4개 구현
+- **상태**: Phase 4 핵심 완료, Phase 5~6 대기
+- **마지막 커밋**: `c1c00f7` Add: 서비스 입력/결과 페이지
 - **미커밋 변경**: 없음
+- **토스 테스트키**: `.env.local`에 설정 완료
 
 ### 완료 내역
 - Phase 1: 프로젝트 초기화, 의존성, 인프라 코드, 타입/상수, CLAUDE.md
 - Phase 2: 성격 유형 엔진 (classifier.ts, template.ts, interpreter.ts)
 - Phase 3: API 4개 (calculate, interpret, result, payment/confirm) + 24시간 캐싱 + Claude 프롬프트
+- Phase 4: 프론트엔드 (랜딩, 입력폼2종, 결과페이지, 결제연동, UI 컴포넌트)
 
-### 다음 작업 (Phase 4~6)
+### 다음 작업
 
-#### Phase 4: 프론트엔드 (진행 중)
-- [ ] 랜딩 페이지 (서비스 4종 카드)
-- [ ] 입력 폼 — ChildInfoForm (아이 정보 + 성격 질문 5개)
-- [ ] 입력 폼 — CompatibilityForm (부모+아이 / 아이+아이)
-- [ ] 로딩 페이지
-- [ ] 결과 페이지 (유형 카드 + 레이더 차트 + 아코디언 블러 + 결제)
-- [ ] 카카오톡 공유
+#### Phase 4 잔여 (선택)
+- [ ] 카카오톡 공유 기능
+- [ ] 로딩 페이지 애니메이션 개선
 
-#### Phase 5: 디자인 (2일)
-#### Phase 6: QA & 배포 (2일)
+#### Phase 5: 디자인 & 브랜딩
+- [ ] 8가지 유형 캐릭터 일러스트 (AI 생성 또는 외주)
+- [ ] OG 이미지 (서비스별 공유 카드)
+- [ ] 파비콘, 로고
+
+#### Phase 6: QA & 배포
+- [ ] Supabase 프로젝트 생성 + 테이블 마이그레이션
+- [ ] 환경변수 설정 (Supabase, Anthropic, 토스 라이브키)
+- [ ] Playwright 전체 플로우 테스트
+- [ ] Vercel 배포 + 커스텀 도메인
+- [ ] GA4 + GTM 설정
 
 ## 프로젝트 개요
 
